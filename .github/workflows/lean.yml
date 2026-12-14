@@ -1,0 +1,35 @@
+name: Lean companion
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lean:
+    name: Lean build and axiom audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
+        with:
+          auto-config: false
+          use-mathlib-cache: true
+          build: false
+          test: false
+          lint: false
+      - name: Build the companion
+        run: lake build --wfail
+      - name: Check for proof placeholders
+        run: |
+          if grep -rnE '\bsorry\b|\badmit\b|\bnative_decide\b|^[[:space:]]*axiom\b' MobiusPricingGames/ MobiusPricingGames.lean; then
+            exit 1
+          else
+            test "$?" -eq 1
+          fi
+      - name: Audit the formalized results
+        run: python3 scripts/check_axioms.py

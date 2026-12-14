@@ -1,0 +1,11 @@
+name = "moebius_pricing_games"
+version = "0.1.0"
+defaultTargets = ["MobiusPricingGames"]
+
+[[require]]
+name = "OptimizationDynamics"
+git = "https://github.com/phierhager/OptimizationDynamics.git"
+rev = "v0.1.0"
+
+[[lean_lib]]
+name = "MobiusPricingGames"
