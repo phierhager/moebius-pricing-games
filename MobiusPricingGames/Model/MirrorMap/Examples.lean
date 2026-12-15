@@ -2,6 +2,7 @@
 Copyright (c) 2026 Philip Hierhager.
 SPDX-License-Identifier: Apache-2.0
 -/
+
 import MobiusPricingGames.Model.MirrorMap.Defs
 
 /-!
@@ -28,13 +29,13 @@ theorem PricingGame.isCompact_feasibleRegion (G : PricingGame) :
         (isClosed_Iic (a := (0 : ℝ)))
       convert hcl using 1
       ext q
-      simp only [Set.mem_ofPred_eq, mem_inter_iff, mem_prod, mem_univ, and_true, mem_preimage,
+      simp only [mem_ofPred_eq, mem_inter_iff, mem_prod, mem_univ, and_true, mem_preimage,
         mem_Iic, sub_nonpos]
     have h2 : IsClosed {q : ℝ × ℝ | q.2 ≤ G.μ 1} := isClosed_le continuous_snd continuous_const
     convert h1.inter h2 using 1
     ext q
     simp only [feasibleRegion, OptimizationDynamics.Game.MobiusPricing.feasibleRegion,
-      Set.mem_ofPred_eq, mem_inter_iff]
+      mem_ofPred_eq, mem_inter_iff]
     tauto
   · rintro q ⟨hq1, hq2, hq3⟩
     exact ⟨hq1, (G.hμ ⟨le_rfl, zero_le_one⟩ hq1 hq1.1).trans hq2, hq3⟩

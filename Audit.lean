@@ -2,15 +2,18 @@
 Copyright (c) 2026 Philip Hierhager.
 SPDX-License-Identifier: Apache-2.0
 -/
+
 import MobiusPricingGames
 
 /-!
 # Axiom audit
 
-Declarations for the preprint and their supporting results. Run
+Declarations cited in the MOR manuscript, grouped by result. Run
 `python3 scripts/check_axioms.py` to check that each dependency list is a subset of
 `propext`, `Classical.choice`, and `Quot.sound`.
-The numbered comments follow the preprint (arXiv:2611.28897v1).
+The numbered comments refer to the December 7 manuscript, as explained in the
+companion README. The grid-learning, scheme-convergence, and stochastic results
+are Theorems 4–6 in the December 8 revision.
 -/
 
 -- Definition 2.1, Proposition 2.2
@@ -103,9 +106,25 @@ The numbered comments follow the preprint (arXiv:2611.28897v1).
 #print axioms MobiusPricingGames.shiftedEntropy_deriv2
 #print axioms MobiusPricingGames.Foundations.mirror_iff_metric
 
--- Minty failure in two-bidder uniform procurement
-#print axioms MobiusPricingGames.Foundations.minty_failure
-#print axioms MobiusPricingGames.l2_distance_hasDerivAt_minty
+-- Weighted Minty and Bregman descent
+#print axioms OptimizationDynamics.mintyIntegralMap
+#print axioms OptimizationDynamics.mintyIntegralMap_apply
+#print axioms OptimizationDynamics.minty_density_sigmaFinite
+#print axioms OptimizationDynamics.WeightedMinty
+#print axioms OptimizationDynamics.StrictWeightedMinty
+#print axioms OptimizationDynamics.StrictWeightedMinty.weightedMinty
+#print axioms OptimizationDynamics.mintyIntegralMap_top_not_surjective_gaussian
+#print axioms OptimizationDynamics.typewise_minty_density_deriv
+#print axioms OptimizationDynamics.mintyIntegralMap_hasDerivAt_of_ae_remainder
+#print axioms OptimizationDynamics.bregmanDivergence
+#print axioms OptimizationDynamics.bregman_nonneg_and_eq_zero
+#print axioms OptimizationDynamics.bregman_hasDerivAt
+#print axioms OptimizationDynamics.weightedMinty_bregman_descent
+
+-- Local weighted Minty failure
+#print axioms OptimizationDynamics.Game.MobiusPricing.LocalWeightedMintyWitness
+#print axioms MobiusPricingGames.AuctionHyp.local_weighted_minty_failure
+#print axioms OptimizationDynamics.Game.MobiusPricing.LocalWeightedMintyWitness.positive_lp_pairing
 
 -- Breakdown of classical solutions
 #print axioms MobiusPricingGames.paperBlowupDatum_spec
@@ -356,9 +375,19 @@ The numbered comments follow the preprint (arXiv:2611.28897v1).
 #print axioms MobiusPricingGames.fpaRounds_le_of_three_le
 #print axioms MobiusPricingGames.primitiveA_uniformCostGrid_sub_ge
 
--- Additional result declarations used in the README
-#print axioms OptimizationDynamics.Game.MobiusPricing.PricingGame.rest_is_stationary
-#print axioms OptimizationDynamics.Game.MobiusPricing.PricingGame.IsMetricSolution.strict_lyapunov
+-- Headline statements for the current manuscript and the finite random-matching proofs
+#print axioms MobiusPricingGames.FinitePopulation.randomMatching_convergence
+#print axioms MobiusPricingGames.FinitePopulation.stationaryStepProfile_tendstoUniformlyOn
+#print axioms MobiusPricingGames.FinitePopulation.stepProfile_error_le
 #print axioms OptimizationDynamics.Game.MobiusPricing.PricingGame.IsMetricSolution.last_iterate_convergence
+#print axioms OptimizationDynamics.Game.MobiusPricing.PricingGame.IsMetricSolution.strict_lyapunov
 #print axioms OptimizationDynamics.Game.MobiusPricing.PricingGame.IsMetricSolution.supError_power
 #print axioms OptimizationDynamics.Game.MobiusPricing.PricingGame.bne_eq_rest
+#print axioms OptimizationDynamics.Game.MobiusPricing.PricingGame.rest_is_stationary
+#print axioms MobiusPricingGames.FinitePopulation.uniformMinimum_survival
+#print axioms MobiusPricingGames.FinitePopulation.TieRule.payoff_right_limit
+#print axioms MobiusPricingGames.FinitePopulation.continuumRest_eq_pricingRest
+#print axioms MobiusPricingGames.FinitePopulation.uniform_one_draw_rest
+#print axioms MobiusPricingGames.FinitePopulation.uniform_one_draw_continuum_rest
+#print axioms MobiusPricingGames.FinitePopulation.uniform_one_draw_deviation_sharp
+#print axioms MobiusPricingGames.FinitePopulation.rescaled_payoff_comparison_tendsto

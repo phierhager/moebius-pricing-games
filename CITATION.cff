@@ -1,23 +1,12 @@
 cff-version: 1.2.0
 message: "Citation metadata for the Lean 4 companion."
 type: software
-title: "Möbius Pricing Games in Lean 4"
-version: 0.1.0
+title: Möbius Pricing Games in Lean 4
+version: 0.2.0
+date-released: 2026-12-15
 license: Apache-2.0
 repository-code: "https://github.com/phierhager/moebius-pricing-games"
 authors:
   - family-names: Hierhager
     given-names: Philip
     orcid: "https://orcid.org/0009-0009-9503-509X"
-preferred-citation:
-  type: unpublished
-  title: "Last-Iterate Convergence of Payoff-Gradient Learning in Möbius Pricing Games"
-  authors:
-    - family-names: Bichler
-      given-names: Martin
-    - family-names: Hierhager
-      given-names: Philip
-    - family-names: Höhener
-      given-names: Jan-Sebastian
-  year: 2026
-  url: "https://arxiv.org/abs/2611.28897v1"

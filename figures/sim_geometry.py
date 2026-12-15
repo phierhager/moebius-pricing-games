@@ -1,6 +1,6 @@
-"""Algorithm 1 in four separable geometries.
+"""Algorithm 1 in four separable geometries (Figure 3).
 
-Output (geometry_rates.dat): the first-price procurement auction with n = 3 uniform bidders
+Left panel (geometry_rates.dat): the first-price procurement auction with n = 3 uniform bidders
 (A = (1-c)^2, B = 2(1-c), mu = c, C = R = 1) on the grid with equal steps of the loss coordinate,
 X(c_i) = i/N, N = 100, floor 1/8, from
 complete pooling at the cap, in the geometries
@@ -10,7 +10,13 @@ complete pooling at the cap, in the geometries
     decr     phi = 3/(1 + 2z)        (phi- = 1, phi+ = 3, L = 6)
 each with the largest step allowed by the metric CFL condition.  Columns: t and the errors
 max_i |beta^k_i - hat beta_i| (hat beta is the same in every geometry), and the bounds of
-Theorem 3(b) with p = 2, a = 1: 1/(1 + (phi-/2) t).
+Theorem 4(b2) with p = 2, a = 1: 1/(1 + (phi-/2) t).
+
+Right panel (geometry_convergence.dat): the uniform duopoly (A = 1-c, B = 1, mu = c) in the
+shifted-entropy geometry from complete pooling, on the non-uniform grids
+c_i = x_i + sin(2 pi x_i)/(4 pi), x_i = i/N, with floor N^(-1/2) and the largest CFL step; the
+error is the largest deviation at the times 0.1, 0.25, 0.5, 1 from a reference run with N = 1600
+(linear interpolation in the type).
 """
 import numpy as np
 
@@ -74,5 +80,36 @@ def rates(T=40.0, N=100, ell=0.125, samples=160):
     np.savetxt("geometry_rates.dat", np.column_stack(cols), header="t " + " ".join(names), comments="")
 
 
+def duopoly_run(N, times, ell=None):
+    x = np.arange(N + 1) / N
+    c = x + np.sin(2 * np.pi * x) / (4 * np.pi)
+    c[0], c[-1] = 0.0, 1.0
+    Ai, Di, mu, cap, R = 1 - c, np.diff(c), c.copy(), 1.0, 1.0
+    if ell is None:
+        ell = N ** -0.5
+    phi, pmin, pmax, L = GEOMETRIES["entropy"]
+    h = cfl_step(ell, Di.min(), pmax, L, R, 1.0)
+    beta = np.full(N + 1, cap)
+    out, k, t = [], 0, 0.0
+    for T in times:
+        while (k + 1) * h <= T:
+            beta = step(beta, c, Ai, Di, mu, cap, ell, h, phi)
+            k += 1
+        out.append(beta.copy())
+    return c, out
+
+
+def convergence(Ns=(25, 50, 100, 200, 400), Nref=1600, times=(0.1, 0.25, 0.5, 1.0)):
+    cref, ref = duopoly_run(Nref, times)
+    rows = []
+    for N in Ns:
+        c, sol = duopoly_run(N, times)
+        err = max(np.max(np.abs(s - np.interp(c, cref, r))) for s, r in zip(sol, ref))
+        rows.append((N, err))
+        print("N", N, "error", err)
+    np.savetxt("geometry_convergence.dat", np.array(rows), header="N err", comments="")
+
+
 if __name__ == "__main__":
     rates()
+    convergence()

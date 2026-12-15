@@ -1,7 +1,6 @@
-# Reproduce the preprint figures
-
-The scripts regenerate the six `.dat` tables used in the figures and write them into the
-working directory. The stochastic simulation uses a fixed random seed.
+The six tables consumed by the manuscript's two plots are included in this directory.
+The scripts simulate the scheme and write their `.dat` output into the working directory.
+They use seeded random draws where applicable. These are numerical illustrations.
 
 | Script | Tables used in the paper |
 | --- | --- |

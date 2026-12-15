@@ -2,6 +2,7 @@
 Copyright (c) 2026 Philip Hierhager.
 SPDX-License-Identifier: Apache-2.0
 -/
+
 import OptimizationDynamics.Dynamics.MobiusPricing.ClassicalBreakdown
 import MobiusPricingGames.Foundations.Duopoly.Characteristics
 
@@ -332,7 +333,7 @@ theorem paper_blowup (b : ℝ → ℝ) (_hb1 : b 1 = 1)
     have hsub : Ioo (0:ℝ) 1
         ⊆ {x : ℝ | 1/4 ≤ partialCost F (0, x) ∧ partialCost F (0, x) ≤ 3/4} := by
       intro x hx
-      rw [Set.mem_ofPred_eq, hu0b x hx]
+      rw [mem_ofPred_eq, hu0b x hx]
       exact hbd x (Ioo_subset_Icc_self hx)
     intro c hc
     rw [← closure_Ioo (zero_ne_one' ℝ)] at hc

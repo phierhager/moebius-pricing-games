@@ -1,4 +1,4 @@
-"""Stochastic gradient noise (Figure 2, right panel).
+"""Stochastic gradient noise (Figure 1b).
 
 First-price procurement auction, n = 3 bidders, uniform costs, N = 50 types with equal steps of
 the loss coordinate, floor 1/8, from complete pooling.  Each type observes its payoff gradient

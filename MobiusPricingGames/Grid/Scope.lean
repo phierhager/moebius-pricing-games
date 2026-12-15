@@ -2,6 +2,7 @@
 Copyright (c) 2026 Philip Hierhager.
 SPDX-License-Identifier: Apache-2.0
 -/
+
 import MobiusPricingGames.Equilibrium.Affiliated
 import MobiusPricingGames.Equilibrium.Auction.Basic
 import MobiusPricingGames.Grid.Mirror.Monotone

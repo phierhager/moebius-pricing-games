@@ -1,4 +1,4 @@
-"""Complete pooling in the uniform duopoly (Figure 1).
+"""Complete pooling in the uniform duopoly (Figure 2).
 
 Coefficients A = 1 - c, B = 1, mu = c, cap 1, datum b = 1.  The solution is
 beta(t, c) = 1 - f(t)(1 - c), where f inverts F(f) = -f/2 - log(1 - 2f)/4.

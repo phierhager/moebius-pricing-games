@@ -2,6 +2,7 @@
 Copyright (c) 2026 Philip Hierhager.
 SPDX-License-Identifier: Apache-2.0
 -/
+
 import OptimizationDynamics.Dynamics.MobiusPricing.MetricFlow
 import MobiusPricingGames.Convergence.Singular.Defs
 import MobiusPricingGames.Grid.Consistency

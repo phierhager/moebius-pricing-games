@@ -1,4 +1,4 @@
-"""Algorithm 1 on six Möbius pricing games.
+"""Algorithm 1 on six Moebius pricing games (Figure 1a).
 
 Every game is standard (A = X(1) - X), so on the grid with equal steps of the loss coordinate
 the data are A_i = A(0)(1 - i/N), Delta_i = A(0)/N and mu_i = mu(c_i); only the anchor in the

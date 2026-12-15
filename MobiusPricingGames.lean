@@ -2,6 +2,7 @@
 Copyright (c) 2026 Philip Hierhager.
 SPDX-License-Identifier: Apache-2.0
 -/
+
 -- Section 2: Möbius pricing games
 import MobiusPricingGames.Model.Assumptions.NonpositiveDamping
 import MobiusPricingGames.Model.Assumptions.ReservePrice
@@ -22,7 +23,10 @@ import MobiusPricingGames.Model.MirrorMap.Defs
 import MobiusPricingGames.Model.MirrorMap.Examples
 import MobiusPricingGames.Model.MirrorMap.MirrorDescent
 import MobiusPricingGames.Model.Obstructions.Blowup
+import MobiusPricingGames.Model.Obstructions.Bregman
+import MobiusPricingGames.Model.Obstructions.MintyEndpoint
 import MobiusPricingGames.Model.Obstructions.SpatialBlowup
+import MobiusPricingGames.Model.Obstructions.WeightedMinty
 import MobiusPricingGames.Model.Obstructions.Minty
 
 -- Section 3 and Appendix B: global convergence
@@ -94,3 +98,57 @@ import MobiusPricingGames.Grid.Rounds.StandardAuction
 import MobiusPricingGames.Grid.Rounds.StandardGame
 import MobiusPricingGames.Grid.Safeguards
 import MobiusPricingGames.Grid.Scope
+
+-- Foundations: general theory used in the proofs
+import MobiusPricingGames.Foundations.Duopoly.Basic
+import MobiusPricingGames.Foundations.Duopoly.Characteristics
+import MobiusPricingGames.Foundations.Duopoly.HorizonRestriction
+import MobiusPricingGames.Foundations.Duopoly.Invariance
+import MobiusPricingGames.Foundations.Duopoly.MaximumPrinciple
+import MobiusPricingGames.Foundations.Duopoly.Upwind.Invariance
+import MobiusPricingGames.Foundations.Duopoly.Upwind.Noise
+import MobiusPricingGames.Foundations.Duopoly.Upwind.Scheme
+import MobiusPricingGames.Foundations.Floor.AuctionInstance
+import MobiusPricingGames.Foundations.Floor.Comparison
+import MobiusPricingGames.Foundations.Floor.ComparisonLocal
+import MobiusPricingGames.Foundations.Floor.DecayProfile
+import MobiusPricingGames.Foundations.Floor.DecayRates
+import MobiusPricingGames.Foundations.Floor.Hamiltonian
+import MobiusPricingGames.Foundations.Floor.PerronContinuityLocal
+import MobiusPricingGames.Foundations.Floor.PerronLocal
+import MobiusPricingGames.Foundations.Floor.RestrictLocal
+import MobiusPricingGames.Foundations.Floor.SlopeFloor
+import MobiusPricingGames.Foundations.Floor.WellPosed
+import MobiusPricingGames.Foundations.GridLearner.Basic
+import MobiusPricingGames.Foundations.GridLearner.Convergence
+import MobiusPricingGames.Foundations.GridLearner.Rates
+import MobiusPricingGames.Foundations.Mobius.AllIncreasing
+import MobiusPricingGames.Foundations.Mobius.ContinuousStationary
+import MobiusPricingGames.Foundations.Mobius.QuantitativeConvergence
+import MobiusPricingGames.Foundations.Mobius.RateBarriers
+import MobiusPricingGames.Foundations.Mobius.RateOptimality
+import MobiusPricingGames.Foundations.Mobius.SharpCone
+import MobiusPricingGames.Foundations.Mobius.SharpExistence
+import MobiusPricingGames.Foundations.Mobius.SharpGlobal
+import MobiusPricingGames.Foundations.Mobius.SharpPowerFamily
+import MobiusPricingGames.Foundations.Mobius.StationaryConstruction
+import MobiusPricingGames.Foundations.Mobius.StationaryOrder
+import MobiusPricingGames.Foundations.Mobius.WeakCostExample
+import MobiusPricingGames.Foundations.Mobius.WeakCostSorting
+import MobiusPricingGames.Foundations.Quantile.Rates
+import MobiusPricingGames.Foundations.Quantile.WellPosed
+import MobiusPricingGames.Foundations.Transport.AuctionBayesNash
+import MobiusPricingGames.Foundations.Transport.Equilibrium
+import MobiusPricingGames.Foundations.Transport.EquilibriumBridge
+import MobiusPricingGames.Foundations.Transport.Field
+import MobiusPricingGames.Foundations.Transport.Perron
+import MobiusPricingGames.Foundations.Transport.Primitives
+import MobiusPricingGames.Foundations.Transport.Viscosity
+import MobiusPricingGames.Foundations.Viscosity.Basic
+import MobiusPricingGames.Foundations.Viscosity.Comparison
+import MobiusPricingGames.Foundations.Viscosity.Existence
+import MobiusPricingGames.Foundations.Viscosity.Perron
+import MobiusPricingGames.Foundations.Viscosity.PerronContinuity
+import MobiusPricingGames.Foundations.Viscosity.Slope
+import MobiusPricingGames.Foundations.Viscosity.TestFunction
+import MobiusPricingGames.FinitePopulation
