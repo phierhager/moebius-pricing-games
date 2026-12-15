@@ -1,5 +1,10 @@
 # Release notes
 
+## v0.2.1 — 2026-12-15
+
+- Use OptimizationDynamics v0.2.0 for the shared Minty and Bregman results.
+- Update the dependency lock and software citation metadata to the published release.
+
 ## v0.2.0 — 2026-12-15
 
 - Synchronize the complete development snapshot, including the weighted

@@ -14,15 +14,15 @@ lake build
 python3 scripts/check_axioms.py
 ```
 
-Release `v0.2.0` uses Lean 4.34.1 and OptimizationDynamics commit
-`519862cf7c87`, pinned exactly in `lake-manifest.json`. The axiom audit checks
+Release `v0.2.1` uses Lean 4.34.1 and OptimizationDynamics `v0.2.0`,
+with the exact library commit recorded in `lake-manifest.json`. The axiom audit checks
 303 declarations using `propext`, `Classical.choice`, and `Quot.sound` as its allowed axioms.
 
 ## Reusable library results
 
 The Lp integral pairing, Bregman calculus and descent theorem, endpoint-duality
 obstruction, and coefficient-level local weighted Minty construction live in
-[OptimizationDynamics](https://github.com/phierhager/OptimizationDynamics/tree/519862cf7c871031d3bf812d7d06c5a50321f453).
+[OptimizationDynamics](https://github.com/phierhager/OptimizationDynamics/tree/v0.2.0).
 The companion keeps compatibility imports and the auction specialization. The
 finite-population model and its full convergence theorem remain here.
 
